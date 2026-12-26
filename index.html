@@ -78,7 +78,7 @@ article:hover .play,.empty button:hover{background:#cab1ff}
 <symbol id="heart" viewBox="0 0 24 24"><path d="M21 5.7c-2.5-2.6-6.7-2.2-9 1-2.3-3.2-6.5-3.6-9-1C.2 8.6 1.6 13 4.1 15.4L12 22l7.9-6.6C22.4 13 23.8 8.6 21 5.7Z"/></symbol>
 <symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
 <symbol id="swords" viewBox="0 0 24 24"><path d="M3 3l4 1 12 13-2 2L4 7ZM14 19l5-5m-1 4 3 3M14 8l3-4 4-1-1 4-4 4M9 15l-6 6m2-7 5 5"/></symbol>
-<symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M2.8 10c6-3 12.4-3 18.4 0M3.3 13c4.5 0 6.7 2.7 7.3 8M20.7 13c-4.5 0-6.7 2.7-7.3 8"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M5 13C10 5 15 2 22 2c0 7-3 12-11 17zM7 10H3l-2 4 5-1m8 4v4l-4 2 1-5M6 17l-4 5 5-2"/><circle cx="15" cy="9" r="2"/></symbol><symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="2"/><path d="M2.8 10c6-3 12.4-3 18.4 0M3.3 13c4.5 0 6.7 2.7 7.3 8M20.7 13c-4.5 0-6.7 2.7-7.3 8"/></symbol>
 <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2a7.5 6 0 0 1 15 0v2Z"/></symbol>
 <symbol id="controls" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.1m3.3 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.3 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.3 2.8-1.5L21 10.6q1.6 1.4 0 2.8L7.8 21.5C6.4 22.3 5 21.6 5 20Z"/></symbol>
@@ -102,6 +102,10 @@ const games=[{
 },{
  id:'world-driver', name:'World Driver', genre:'Conducción', icon:'wheel',
  description:'Elige entre seis coches y explora un mundo abierto con ciudades, bosques y carreteras de montaña.',
+ players:'1 jugador', controls:'Teclado y táctil', art:['cover.webp']
+},{
+ id:'space-rocket', name:'Space Rocket', genre:'Simulación', icon:'rocket',
+ description:'Construye tu cohete, despega de la Tierra y calcula el encendido para poner rumbo a Júpiter.',
  players:'1 jugador', controls:'Teclado y táctil', art:['cover.webp']
 }];
 const $=q=>document.querySelector(q),icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
