@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100e1c">
+<title>Games Suite · Catálogo de juegos</title>
+<style>
+@font-face{font-family:Space;src:url(assets/space.woff) format("woff");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--purple:#bca2ff;--line:#ffffff1a;--ink:#f7f6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;background:radial-gradient(ellipse at 30% 20%,#231a3a77,transparent 58%),#0e0d18;color:var(--ink);font:16px/1.45 Arial,sans-serif}
+svg{display:block;width:1.26em;height:1.26em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button,a{color:inherit;font:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;padding:0}
+button:focus-visible,a:focus-visible{outline:3px solid #d5f86c;outline-offset:4px}
+[hidden]{display:none!important}
+.wrap{width:min(1140px,89%);margin:auto}
+header{background:#0f0d19db;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.tabs,.tabs button,h1,.info,.play,.meta,.meta span,.tag,.empty button{display:flex;align-items:center}
+header .wrap{justify-content:space-between;height:84px;gap:12px}
+.brand{font:700 26px Space,sans-serif;letter-spacing:-1.55px;gap:11px}
+.brand span span{color:var(--purple)}
+.brand svg{height:36px;width:47px;fill:var(--purple);stroke:none}
+.tabs{gap:30px;height:100%}
+.tabs button{position:relative;gap:9px;color:#aca7bf;height:100%;font:700 16px Space,sans-serif}
+.tabs button[aria-pressed=true]{color:var(--purple)}
+.tabs button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:#b394ff;border-radius:4px}
+.tabs button:hover{color:white}
+main.wrap{margin:clamp(38px,7vh,84px) auto 44px}
+h1{font:700 clamp(32px,3.8vw,52px)/1.07 Space,sans-serif;letter-spacing:-.055em;gap:16px;margin:0 0 clamp(25px,4vh,39px)}
+#count{font:700 17px Space,sans-serif;letter-spacing:0;border:1px solid #bca2ff38;color:#c9b2ff;background:#bca2ff12;padding:3px 11px;border-radius:10px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(335px,100%),1fr));gap:26px}
+article{isolation:isolate;position:relative;border:1px solid #39364b;overflow:hidden;border-radius:23px;background:linear-gradient(130deg,#252137,#1a1829);box-shadow:0 20px 52px #0002;transition:box-shadow .22s,border-color .22s}
+article:hover,article:focus-within{border-color:#ad8aff;box-shadow:0 20px 52px #0004,0 0 28px #854afb17}
+article:only-child{display:grid;grid-template-columns:59% 41%}
+.cover{position:relative;overflow:hidden;background:#e8e1d7;aspect-ratio:1.72}
+.cover img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.cover img+img{object-fit:contain}
+article:hover .cover img{transform:scale(1.032)}
+article:only-child .cover{height:100%;min-height:360px;aspect-ratio:auto}
+.info{flex-direction:column;justify-content:center;align-items:flex-start;padding:28px;gap:18px}
+article:only-child .info{padding:clamp(28px,3.6vw,50px)}
+h2{font:700 clamp(32px,3.7vw,50px)/1.04 Space,sans-serif;letter-spacing:-.056em;margin:2px 0 -7px}
+.tag{color:#c6a9ff;font:bold 12px Space,sans-serif;letter-spacing:1.6px;text-transform:uppercase;gap:8px}
+.tag svg{height:18px;width:18px}
+p{margin:0;color:#c3bed4;font-size:17px;line-height:1.55;text-wrap:pretty}
+.meta{gap:18px;flex-wrap:wrap;color:#b1acc5;font-size:14px;row-gap:6px}
+.meta span{gap:7px}
+.play,.empty button{margin-top:9px;justify-content:center;gap:11px;background:#b79aff;color:#170e29;border-radius:12px;font:700 18px Space,sans-serif;min-height:54px;width:100%;transition:background .16s}
+.play:after{content:'';position:absolute;inset:0;z-index:1}
+.play svg{fill:currentColor;stroke:none;width:20px}
+article:hover .play,.empty button:hover{background:#cab1ff}
+.save{position:absolute;top:20px;right:20px;z-index:2;border-radius:50%;height:41px;width:41px;display:grid;place-items:center;background:#171523dd;border:1px solid #ffffff2b;transition:transform .2s}
+.save:hover{transform:scale(1.08)}
+.save[aria-pressed=true] svg{color:#ff83ac;fill:currentColor}
+.empty{padding:50px 18px;border:1px dashed #50476b;border-radius:22px;text-align:center}
+.empty svg{width:48px;height:48px;margin:0 auto 22px;color:var(--purple)}
+.empty button{width:auto;padding:0 24px;margin:22px auto 0}
+#skyline{margin-top:auto;display:block;width:100%;height:clamp(90px,18vh,230px);image-rendering:pixelated;pointer-events:none}
+@media(max-width:940px){article:only-child{grid-template-columns:52% 48%}.meta{gap:12px}article:only-child .info{padding:25px}.info{gap:15px}}
+@media(max-width:760px){
+ .wrap{width:min(92%,560px)}header .wrap{height:69px}.brand{font-size:22px;gap:7px}.brand svg{width:37px}.tabs{gap:17px}.tabs button{font-size:14px;gap:6px}
+ main.wrap{margin-top:32px;margin-bottom:32px}h1{font-size:32px;gap:12px}#count{font-size:14px}
+ article:only-child{display:block}article:only-child .cover{aspect-ratio:1.65;height:auto;min-height:0}
+ article:only-child .info{padding:23px}.info{gap:14px}.save{right:13px;top:13px}
+ p{font-size:16px}.play{min-height:50px;margin-top:6px}.meta{font-size:13px;gap:17px}#skyline{height:100px}
+}
+@media(max-width:520px){.tabs button{font-size:0;width:38px;justify-content:center;gap:0}.tabs button svg{height:22px;width:22px}.tabs{gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M21 5.7c-2.5-2.6-6.7-2.2-9 1-2.3-3.2-6.5-3.6-9-1C.2 8.6 1.6 13 4.1 15.4L12 22l7.9-6.6C22.4 13 23.8 8.6 21 5.7Z"/></symbol>
+<symbol id="tiles" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="swords" viewBox="0 0 24 24"><path d="M3 3l4 1 12 13-2 2L4 7ZM14 19l5-5m-1 4 3 3M14 8l3-4 4-1-1 4-4 4M9 15l-6 6m2-7 5 5"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2a7.5 6 0 0 1 15 0v2Z"/></symbol>
+<symbol id="controls" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2.5"/><path d="M5 9h.1m3.3 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.3 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 4c0-1.6 1.4-2.3 2.8-1.5L21 10.6q1.6 1.4 0 2.8L7.8 21.5C6.4 22.3 5 21.6 5 20Z"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<a href="./" class="brand" aria-label="Games Suite"><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M8 4h32v4h4v8h4v16H36v-4h-4v-4H16v4h-4v4H0V16h4V8h4Z"/><path fill="#151221" d="M12 9h4v4h4v4h-4v4h-4v-4H8v-4h4ZM33 10h5v5h-5ZM27 16h5v5h-5Z"/></svg><span>Games<span> Suite</span></span></a>
+<nav class="tabs" aria-label="Colecciones"><button type="button" aria-pressed="true" id="all" aria-label="Catálogo"><svg><use href="#tiles"/></svg>Catálogo</button><button type="button" aria-pressed="false" id="saved" aria-label="Favoritos"><svg><use href="#heart"/></svg>Favoritos</button></nav>
+</div></header>
+<main class="wrap">
+<h1><span id="heading">Catálogo de juegos</span><span id="count"></span></h1>
+<div id="grid"></div>
+<div class="empty" hidden><svg><use href="#heart"/></svg><p>Marca el corazón de un juego para guardarlo aquí.</p><button type="button">Ver catálogo</button></div>
+</main>
+<canvas id="skyline" aria-hidden="true"></canvas>
+<script>
+// Para añadir otro juego, guarda su index.html en su carpeta y agrega una entrada.
+const games=[{
+ id:'stickman-fight', name:'Stick Duel', genre:'Lucha', icon:'swords',
+ description:'Enfréntate a la IA en un duelo al mejor de tres rondas. Encadena golpes y desata poderes especiales.',
+ players:'1 jugador', controls:'Teclado y táctil', art:['arena.webp','duel.svg']
+}];
+const $=q=>document.querySelector(q),icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+let favorites=new Set(),onlySaved=false;
+try{favorites=new Set(JSON.parse(localStorage.getItem('gs.favorites')||'[]'))}catch{}
+function render(saved){
+ onlySaved=saved;
+ const list=games.filter(g=>!saved||favorites.has(g.id));
+ $('#all').setAttribute('aria-pressed',!saved);$('#saved').setAttribute('aria-pressed',saved);
+ $('#heading').textContent=saved?'Favoritos':'Catálogo de juegos';
+ $('#count').textContent=list.length;
+ $('.empty').hidden=!!list.length;
+ $('#grid').innerHTML=list.map(g=>`<article>
+ <div class="cover">${g.art.map(a=>`<img alt="" src="./${g.id}/${a}">`).join('')}</div>
+ <div class="info"><span class="tag">${icon(g.icon)}${g.genre}</span>
+ <h2>${g.name}</h2><p>${g.description}</p>
+ <div class="meta"><span>${icon('user')}${g.players}</span><span>${icon('controls')}${g.controls}</span></div>
+ <a class="play" href="./${g.id}/index.html" aria-label="Jugar a ${g.name}">${icon('play')}Jugar ahora</a>
+ </div><button type="button" class="save" aria-pressed="${favorites.has(g.id)}" data-id="${g.id}" aria-label="${g.name} en favoritos">${icon('heart')}</button>
+ </article>`).join('')
+}
+$('#all').onclick=$('.empty button').onclick=()=>render(false);
+$('#saved').onclick=()=>render(true);
+$('#grid').onclick=e=>{
+ const b=e.target.closest('button.save');if(!b)return;
+ const id=b.dataset.id;
+ if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ try{localStorage.setItem('gs.favorites',JSON.stringify([...favorites]))}catch{}
+ if(onlySaved)render(true);else b.setAttribute('aria-pressed',favorites.has(id))
+};
+render(false);
+function skyline(){
+ const c=$('#skyline'),ctx=c.getContext('2d'),h=c.height=64,w=c.width=Math.round(c.clientWidth*64/c.clientHeight);
+ let seed=327;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ const rect=(x,y,w,h,t)=>{ctx.fillStyle=t;ctx.fillRect(Math.floor(x),Math.floor(y),w,h)};
+ let bg=ctx.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#6237bf00');bg.addColorStop(1,'#48267888');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<w/6;i++){let x=rand()*w,y=rand()*47;rect(x,y,1,1,'#9872db77');if(i%12===0){rect(x-1,y,3,1,'#c7abff');rect(x,y-1,1,3,'#c7abff')}}
+ for(let j=0;j<3;j++){
+  const color=['#30234c','#22183b','#100d20'][j];
+  for(let x=-3;x<w;){
+   let width=5+Math.floor(rand()*14),top=h-Math.floor((9+rand()*34)*(1-j*.21));
+   rect(x,top,width,h,color);if(rand()>.36)rect(x+2,top-3,width-4,4,color);
+   if(rand()>.82){rect(x+3,top-10,1,11,color);rect(x+3,top-10,1,1,'#c284ec')}
+   for(let a=2;a<width-1;a+=3)for(let y=top+3;y<h;y+=4)if(rand()>.65)rect(x+a,y,1,2,rand()>.88?'#b68ae0':'#593982');
+   x+=width+Math.floor(rand()*3)
+  }
+ }
+}
+skyline();addEventListener('resize',skyline)
+</script></body></html>
